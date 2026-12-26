@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arquitetura das Catedrais — Românico, Gótico e Barroco</title>
+  <title>Arquitetura das Catedrais</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -237,6 +237,30 @@
       font-size: 1.1rem;
       cursor: pointer;
     }
+    .foto-polaroid {
+      position: absolute;
+      bottom: -24px;
+      right: -36px;
+      width: 170px;
+      height: auto;
+      display: block;
+      transform: rotate(-8deg);
+      filter: drop-shadow(0 10px 18px rgba(59, 40, 30, 0.28));
+      transition: transform 0.25s ease, filter 0.25s ease;
+      z-index: 5;
+    }
+    
+    .foto-polaroid:hover {
+      transform: rotate(-2deg) scale(1.06);
+      filter: drop-shadow(0 14px 24px rgba(59, 40, 30, 0.36));
+    }
+    
+    @media (max-width: 600px) {
+      .foto-polaroid {
+        width: 125px;
+        right: -10px;
+        bottom: -28px;
+      }
   </style>
 </head>
 <body>
@@ -281,6 +305,8 @@
       <h2 id="modal-titulo"></h2>
       <p id="modal-desc"></p>
       <ul id="modal-lista"></ul>
+      
+      <img id="modal-img" class="foto-polaroid" src="" alt="Foto Polaroid do estilo arquitetônico">
     </div>
   </div>
 
@@ -317,14 +343,15 @@
       romanico: {
         epoca: 'Séculos XI – XII',
         titulo: 'Estilo Românico',
+        img: 'foto-romanica.png',
         desc: 'Conhecido como a "fortaleza de Deus", priorizava a solidez, o silêncio e a proteção em um período medieval mais instável.',
         itens: [
           'Paredes muito grossas e poucas janelas.',
           'Arcos arredondados (arco de volta perfeita).',
           'Interior mais escuro e acolhedor.'
         ],
-        desc: 'Exemplos:',
-        itens: [ 
+        tituloExemplos: 'Exemplos:', // Chave renomeada
+        exemplos: [                  // Chave renomeada
           'Basílica de Saint-Sernin (Toulouse, França)', 
           'Catedral de Santiago de Compostela (Espanha)', 
           'Sé Velha de Coimbra (Portugal)'
@@ -333,6 +360,7 @@
       gotico: {
         epoca: 'Séculos XII – XVI',
         titulo: 'Estilo Gótico',
+        img: 'foto-gotico.png',
         desc: 'Criado para aproximar os fiéis do céu através da altura e da luz natural colorida, revolucionou a engenharia medieval.',
         itens: [
           'Torres altíssimas e pontiagudas.',
@@ -343,6 +371,7 @@
       barroco: {
         epoca: 'Séculos XVII – XVIII',
         titulo: 'Estilo Barroco',
+        img: 'foto-barroco.png',
         desc: 'Marcado pela emoção, movimento e riqueza de detalhes. No Brasil, brilhou em cidades como Ouro Preto (MG) e Salvador (BA).',
         itens: [
           'Fachadas curvas e esculturais.',
