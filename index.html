@@ -31,29 +31,35 @@
       top: 0;
       left: 0;
       width: 100%;
-      padding: 14px 28px;
+      padding: 12px 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: linear-gradient(to bottom, rgba(245, 236, 218, 0.96), rgba(245, 236, 218, 0.7), transparent);
-      z-index: 20;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(to bottom, rgba(245, 236, 218, 0.96), rgba(245, 236, 218, 0.72), transparent);
+      z-index: 25;
     }
 
     header h1 {
       font-family: 'Cinzel', serif;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       letter-spacing: 0.06em;
     }
 
-    nav { display: flex; gap: 10px; }
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
     nav button {
       font-family: 'Cinzel', serif;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       background: var(--fundo-card);
       color: var(--tinta);
       border: 1px solid var(--dourado);
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 20px;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -66,7 +72,7 @@
 
     .palco-horizontal {
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       overflow-x: auto;
       overflow-y: hidden;
       height: 100vh;
@@ -84,26 +90,82 @@
       border-radius: 4px;
     }
 
+    /* O wrapper tem exatamente o tamanho do desenho para os % funcionarem com precisão */
     .cenario-wrapper {
       position: relative;
-      height: 100vh;
+      height: 88vh;
+      width: max-content;
       flex-shrink: 0;
       display: flex;
       align-items: center;
+      margin-left: 48px;
+      margin-right: 48px;
     }
 
     .meu-desenho {
-      height: 88vh;
+      height: 100%;
       width: auto;
       display: block;
       user-select: none;
       pointer-events: none;
     }
 
+    /* Card introdutório flutuando sobre a área inicial das montanhas e gramado */
+    .card-intro-cenarios {
+      position: absolute;
+      left: 7%;
+      top: 52%;
+      transform: translateY(-50%);
+      width: 285px;
+      max-width: 82vw;
+      background: rgba(251, 246, 235, 0.96);
+      border: 2px solid var(--dourado);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: 0 12px 28px rgba(59, 40, 30, 0.24);
+      cursor: pointer;
+      z-index: 12;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card-intro-cenarios:hover {
+      transform: translateY(calc(-50% - 4px));
+      box-shadow: 0 16px 32px rgba(59, 40, 30, 0.3);
+    }
+
+    .card-intro-cenarios .epoca {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracota);
+      font-weight: 600;
+      display: block;
+    }
+
+    .card-intro-cenarios h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.35rem;
+      margin: 4px 0 8px;
+      line-height: 1.2;
+    }
+
+    .card-intro-cenarios p {
+      font-size: 1rem;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .card-intro-cenarios .link-card {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--terracota);
+    }
+
     .hotspot {
       position: absolute;
       transform: translate(-50%, -50%);
-      background: rgba(251, 246, 235, 0.94);
+      background: rgba(251, 246, 235, 0.95);
       border: 2px solid var(--dourado);
       color: var(--tinta);
       font-family: 'Cinzel', serif;
@@ -117,7 +179,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      z-index: 10;
+      z-index: 15;
     }
 
     .hotspot:hover {
@@ -132,45 +194,47 @@
       height: 10px;
       border-radius: 50%;
       background: var(--terracota);
+      flex-shrink: 0;
     }
 
     .hotspot:hover .ponto-pulso { background: #fff; }
 
-    /* Posição de cada botão sobre o seu desenho */
-    #btn-romanico { left: 37.3%; top: 24%; }
-    #btn-gotico   { left: 62.5%; top: 18%; }
-    #btn-barroco  { left: 87.8%; top: 18%; }
+    /* Posição dos botões sobre cada igreja do desenho (ajuste fino se precisar) */
+    #btn-romanico { left: 41.5%; top: 28%; }
+    #btn-gotico   { left: 63.5%; top: 14%; }
+    #btn-barroco  { left: 87.5%; top: 19%; }
 
     .seta-nav {
       position: fixed;
       top: 50%;
       transform: translateY(-50%);
-      background: rgba(251, 246, 235, 0.85);
+      background: rgba(251, 246, 235, 0.88);
       border: 1px solid var(--dourado);
       color: var(--tinta);
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       font-size: 1.4rem;
       cursor: pointer;
       z-index: 20;
     }
 
-    #seta-esq { left: 16px; }
-    #seta-dir { right: 16px; }
+    #seta-esq { left: 12px; }
+    #seta-dir { right: 12px; }
 
     .dica-rodape {
       position: fixed;
-      bottom: 14px;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(59, 40, 30, 0.82);
+      background: rgba(59, 40, 30, 0.84);
       color: var(--pergaminho);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       padding: 6px 16px;
       border-radius: 20px;
       z-index: 20;
       pointer-events: none;
+      white-space: nowrap;
     }
 
     .modal-fundo {
@@ -181,7 +245,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 24px;
       z-index: 50;
     }
 
@@ -191,8 +255,10 @@
       background: var(--fundo-card);
       border: 2px solid var(--dourado);
       border-radius: 16px;
-      max-width: 660px;
+      max-width: 680px;
       width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
       padding: 32px 36px 36px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
       position: relative;
@@ -209,7 +275,7 @@
     .card-modal h2 {
       font-family: 'Cinzel', serif;
       font-size: 1.65rem;
-      margin: 4px 0 12px;
+      margin: 4px 0 14px;
       padding-right: 36px;
     }
 
@@ -217,28 +283,32 @@
       font-family: 'Cinzel', serif;
       font-size: 1rem;
       color: var(--terracota);
-      margin-top: 14px;
+      margin-top: 16px;
       margin-bottom: 6px;
     }
 
     .card-modal p {
-      font-size: 1.1rem;
-      line-height: 1.5;
+      font-size: 1.08rem;
+      line-height: 1.55;
       margin-bottom: 12px;
-      padding-right: 145px;
+      padding-right: 150px;
     }
 
     .card-modal ul {
       padding-left: 18px;
-      padding-right: 145px;
-      font-size: 1.04rem;
-      line-height: 1.5;
+      padding-right: 150px;
+      font-size: 1.03rem;
+      line-height: 1.55;
+    }
+
+    .card-modal li {
+      margin-bottom: 6px;
     }
 
     .btn-fechar {
-      position: absolute;
-      top: 14px;
-      right: 14px;
+      position: sticky;
+      float: right;
+      top: 0;
       background: var(--tinta);
       color: #fff;
       border: none;
@@ -247,80 +317,46 @@
       border-radius: 50%;
       font-size: 1.1rem;
       cursor: pointer;
+      z-index: 10;
     }
 
     .foto-polaroid {
-      position: absolute;
-      bottom: -24px;
-      right: -36px;
-      width: 170px;
+      position: relative;
+      float: right;
+      margin: 12px -18px -18px 18px;
+      width: 165px;
       height: auto;
       display: block;
-      transform: rotate(-8deg);
+      transform: rotate(-7deg);
       filter: drop-shadow(0 10px 18px rgba(59, 40, 30, 0.28));
       transition: transform 0.25s ease, filter 0.25s ease;
       z-index: 5;
     }
 
     .foto-polaroid:hover {
-      transform: rotate(-2deg) scale(1.06);
+      transform: rotate(-2deg) scale(1.05);
       filter: drop-shadow(0 14px 24px rgba(59, 40, 30, 0.36));
     }
 
-    .card-intro-cenarios {
-      flex-shrink: 0;
-      width: 290px;
-      margin-left: 72px;
-      margin-right: 28px;
-      background: var(--fundo-card);
-      border: 2px solid var(--dourado);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 12px 28px rgba(59, 40, 30, 0.18);
-      cursor: pointer;
-      z-index: 10;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    
-    .card-intro-cenarios:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 16px 32px rgba(59, 40, 30, 0.24);
-    }
-    
-    .card-intro-cenarios .epoca {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--terracota);
-      font-weight: 600;
-    }
-    
-    .card-intro-cenarios h2 {
-      font-family: 'Cinzel', serif;
-      font-size: 1.45rem;
-      margin: 6px 0 10px;
-    }
-    
-    .card-intro-cenarios p {
-      font-size: 1.05rem;
-      line-height: 1.48;
-      margin-bottom: 14px;
-    }
-    
-    .card-intro-cenarios .link-card {
-      font-family: 'Cinzel', serif;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--terracota);
-    }
-    
-    /* Quando o card aberto não tiver foto (como a introdução), o texto usa toda a largura */
     .card-modal.sem-foto p,
     .card-modal.sem-foto ul {
       padding-right: 0;
     }
 
     @media (max-width: 640px) {
+      .cenario-wrapper {
+        height: 76vh;
+        margin-left: 20px;
+        margin-right: 20px;
+      }
+
+      .card-intro-cenarios {
+        left: 5%;
+        top: 56%;
+        width: 220px;
+        padding: 16px;
+      }
+
       .card-modal {
         padding: 24px 22px 28px;
       }
@@ -331,18 +367,17 @@
       }
 
       .foto-polaroid {
-        position: static;
+        float: none;
         margin: 18px auto 0;
         width: 155px;
-        right: auto;
-        bottom: auto;
         transform: rotate(-4deg);
       }
-      
-      .card-intro-cenarios {
-        width: 245px;
-        margin-left: 56px;
-        padding: 20px;
+
+      .dica-rodape {
+        font-size: 0.78rem;
+        max-width: 92vw;
+        white-space: normal;
+        text-align: center;
       }
     }
   </style>
@@ -354,9 +389,9 @@
     <nav>
       <button onclick="abrirCard('introducao')">Introdução</button>
       <button onclick="irParaPorcentagem(0)">Início</button>
-      <button onclick="irParaPorcentagem(0.28)">Românico</button>
-      <button onclick="irParaPorcentagem(0.58)">Gótico</button>
-      <button onclick="irParaPorcentagem(0.95)">Barroco</button>
+      <button onclick="irParaPorcentagem(0.32)">Românico</button>
+      <button onclick="irParaPorcentagem(0.65)">Gótico</button>
+      <button onclick="irParaPorcentagem(1)">Barroco</button>
     </nav>
   </header>
 
@@ -365,13 +400,14 @@
 
   <main class="palco-horizontal" id="palco">
     <div class="cenario-wrapper">
+      <img src="desenho_catedrais.png" alt="Cenário panorâmico com igrejas românica, gótica e barroca" class="meu-desenho">
+
       <aside class="card-intro-cenarios" onclick="abrirCard('introducao')">
         <span class="epoca">Abertura da Pesquisa</span>
         <h2>A Arte e o Catolicismo</h2>
         <p>Descubra como arquitetura, luz, símbolos e imagens ajudaram a expressar a fé ao longo dos séculos.</p>
         <span class="link-card">Ler introdução completa →</span>
       </aside>
-      <img src="desenho_catedrais.png" alt="Cenário panorâmico com igrejas românica, gótica e barroca" class="meu-desenho">
 
       <button class="hotspot" id="btn-romanico" onclick="abrirCard('romanico')">
         <span class="ponto-pulso"></span> Estilo Românico
@@ -394,7 +430,8 @@
       <button class="btn-fechar" onclick="fecharModal()">×</button>
       <div class="epoca" id="modal-epoca"></div>
       <h2 id="modal-titulo"></h2>
-      <p id="modal-desc"></p>
+
+      <div id="modal-paragrafos"></div>
       <ul id="modal-lista"></ul>
 
       <h3 id="modal-titulo-exemplos" style="display: none;"></h3>
@@ -416,6 +453,7 @@
 
     let arrastando = false, inicioX, scrollInicial;
     palco.addEventListener('mousedown', (e) => {
+      if (e.target.closest('button, .card-intro-cenarios')) return;
       arrastando = true;
       inicioX = e.pageX - palco.offsetLeft;
       scrollInicial = palco.scrollLeft;
@@ -438,7 +476,10 @@
         epoca: 'Contexto Histórico e Artístico',
         titulo: 'Por que a arte é importante na Igreja Católica?',
         img: '',
-        desc: 'Ao longo da história, a arte teve papel central na vivência e na transmissão da fé católica — unindo espiritualidade, comunidade e técnica.',
+        paragrafos: [
+          'Ao longo da história, a arte teve papel central na vivência e na transmissão da fé católica — unindo espiritualidade, comunidade e técnica.',
+          'Você pode escrever quantos parágrafos quiser aqui para aprofundar a sua pesquisa: falar sobre vitrais, esculturas, pinturas, música sacra ou o papel das ordens religiosas na preservação dessas obras.'
+        ],
         itens: [
           'Comunicação e pedagogia: vitrais, esculturas e pinturas ajudavam a ensinar histórias bíblicas e valores quando muitos não tinham acesso a livros.',
           'Espaço sagrado e oração: a arquitetura, a luz e a música buscavam criar ambientes de recolhimento, celebração e encontro.',
@@ -455,7 +496,9 @@
         epoca: 'Séculos XI – XII',
         titulo: 'Estilo Românico',
         img: 'foto-romanica.png',
-        desc: 'Conhecido como a "fortaleza de Deus", priorizava a solidez, o silêncio e a proteção em um período medieval mais instável.',
+        paragrafos: [
+          'Conhecido como a "fortaleza de Deus", priorizava a solidez, o silêncio e a proteção em um período medieval mais instável.'
+        ],
         itens: [
           'Paredes muito grossas e poucas janelas.',
           'Arcos arredondados (arco de volta perfeita).',
@@ -472,7 +515,9 @@
         epoca: 'Séculos XII – XVI',
         titulo: 'Estilo Gótico',
         img: 'foto-gotico.png',
-        desc: 'Criado para aproximar os fiéis do céu através da altura e da luz natural colorida, revolucionou a engenharia medieval.',
+        paragrafos: [
+          'Criado para aproximar os fiéis do céu através da altura e da luz natural colorida, revolucionou a engenharia medieval.'
+        ],
         itens: [
           'Torres altíssimas e pontiagudas.',
           'Arcos ogivais (em formato de ponta).',
@@ -482,8 +527,10 @@
       barroco: {
         epoca: 'Séculos XVII – XVIII',
         titulo: 'Estilo Barroco',
-        img: 'foto-barroco.png',
-        desc: 'Marcado pela emoção, movimento e riqueza de detalhes. No Brasil, brilhou em cidades como Ouro Preto (MG) e Salvador (BA).',
+        img: 'foto-barroca.png',
+        paragrafos: [
+          'Marcado pela emoção, movimento e riqueza de detalhes. No Brasil, brilhou em cidades como Ouro Preto (MG) e Salvador (BA).'
+        ],
         itens: [
           'Fachadas curvas e esculturais.',
           'Abundância de dourado e jogos de luz e sombra.',
@@ -493,28 +540,27 @@
     };
 
     function abrirCard(chave) {
+      const d = dadosEstilos[chave];
+      if (!d) return;
+
       const cardModal = document.querySelector('.card-modal');
       const imgEl = document.getElementById('modal-img');
-      
-      if (d.img) {
-        imgEl.src = d.img;
-        imgEl.style.display = 'block';
-        cardModal.classList.remove('sem-foto');
-      } else {
-        imgEl.removeAttribute('src');
-        imgEl.style.display = 'none';
-        cardModal.classList.add('sem-foto');
-      }
-      
-      const d = dadosEstilos[chave];
+
       document.getElementById('modal-epoca').textContent = d.epoca;
       document.getElementById('modal-titulo').textContent = d.titulo;
-      document.getElementById('modal-desc').textContent = d.desc;
-      document.getElementById('modal-img').src = d.img;
+
+      const divParagrafos = document.getElementById('modal-paragrafos');
+      divParagrafos.innerHTML = '';
+      const listaParagrafos = d.paragrafos || (d.desc ? [d.desc] : []);
+      listaParagrafos.forEach(texto => {
+        const p = document.createElement('p');
+        p.textContent = texto;
+        divParagrafos.appendChild(p);
+      });
 
       const ul = document.getElementById('modal-lista');
       ul.innerHTML = '';
-      d.itens.forEach(item => {
+      (d.itens || []).forEach(item => {
         const li = document.createElement('li');
         li.textContent = item;
         ul.appendChild(li);
@@ -537,6 +583,17 @@
         ulEx.style.display = 'none';
       }
 
+      if (d.img) {
+        imgEl.src = d.img;
+        imgEl.style.display = 'block';
+        cardModal.classList.remove('sem-foto');
+      } else {
+        imgEl.removeAttribute('src');
+        imgEl.style.display = 'none';
+        cardModal.classList.add('sem-foto');
+      }
+
+      cardModal.scrollTop = 0;
       document.getElementById('modal').classList.add('ativo');
     }
 
