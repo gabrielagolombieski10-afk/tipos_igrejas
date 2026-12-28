@@ -191,9 +191,9 @@
       background: var(--fundo-card);
       border: 2px solid var(--dourado);
       border-radius: 16px;
-      max-width: 520px;
+      max-width: 660px;
       width: 100%;
-      padding: 28px;
+      padding: 32px 36px 36px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
       position: relative;
     }
@@ -208,26 +208,37 @@
 
     .card-modal h2 {
       font-family: 'Cinzel', serif;
-      font-size: 1.6rem;
+      font-size: 1.65rem;
       margin: 4px 0 12px;
+      padding-right: 36px;
+    }
+
+    .card-modal h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 1rem;
+      color: var(--terracota);
+      margin-top: 14px;
+      margin-bottom: 6px;
     }
 
     .card-modal p {
       font-size: 1.1rem;
       line-height: 1.5;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+      padding-right: 145px;
     }
 
     .card-modal ul {
       padding-left: 18px;
-      font-size: 1.05rem;
-      line-height: 1.55;
+      padding-right: 145px;
+      font-size: 1.04rem;
+      line-height: 1.5;
     }
 
     .btn-fechar {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 14px;
+      right: 14px;
       background: var(--tinta);
       color: #fff;
       border: none;
@@ -237,6 +248,7 @@
       font-size: 1.1rem;
       cursor: pointer;
     }
+
     .foto-polaroid {
       position: absolute;
       bottom: -24px;
@@ -249,18 +261,31 @@
       transition: transform 0.25s ease, filter 0.25s ease;
       z-index: 5;
     }
-    
+
     .foto-polaroid:hover {
       transform: rotate(-2deg) scale(1.06);
       filter: drop-shadow(0 14px 24px rgba(59, 40, 30, 0.36));
     }
-    
-    @media (max-width: 600px) {
-      .foto-polaroid {
-        width: 125px;
-        right: -10px;
-        bottom: -28px;
+
+    @media (max-width: 640px) {
+      .card-modal {
+        padding: 24px 22px 28px;
       }
+
+      .card-modal p,
+      .card-modal ul {
+        padding-right: 0;
+      }
+
+      .foto-polaroid {
+        position: static;
+        margin: 18px auto 0;
+        width: 155px;
+        right: auto;
+        bottom: auto;
+        transform: rotate(-4deg);
+      }
+    }
   </style>
 </head>
 <body>
@@ -305,7 +330,10 @@
       <h2 id="modal-titulo"></h2>
       <p id="modal-desc"></p>
       <ul id="modal-lista"></ul>
-      
+
+      <h3 id="modal-titulo-exemplos" style="display: none;"></h3>
+      <ul id="modal-exemplos" style="display: none;"></ul>
+
       <img id="modal-img" class="foto-polaroid" src="" alt="Foto Polaroid do estilo arquitetônico">
     </div>
   </div>
@@ -352,15 +380,15 @@
         ],
         tituloExemplos: 'Exemplos:',
         exemplos: [
-          'Basílica de Saint-Sernin (Toulouse, França)', 
-          'Catedral de Santiago de Compostela (Espanha)', 
+          'Basílica de Saint-Sernin (Toulouse, França)',
+          'Catedral de Santiago de Compostela (Espanha)',
           'Sé Velha de Coimbra (Portugal)'
         ]
       },
       gotico: {
         epoca: 'Séculos XII – XVI',
         titulo: 'Estilo Gótico',
-        img: 'foto-gotico.png',
+        img: 'foto-gotica.png',
         desc: 'Criado para aproximar os fiéis do céu através da altura e da luz natural colorida, revolucionou a engenharia medieval.',
         itens: [
           'Torres altíssimas e pontiagudas.',
@@ -371,7 +399,7 @@
       barroco: {
         epoca: 'Séculos XVII – XVIII',
         titulo: 'Estilo Barroco',
-        img: 'foto-barroco.png',
+        img: 'foto-barroca.png',
         desc: 'Marcado pela emoção, movimento e riqueza de detalhes. No Brasil, brilhou em cidades como Ouro Preto (MG) e Salvador (BA).',
         itens: [
           'Fachadas curvas e esculturais.',
@@ -387,6 +415,7 @@
       document.getElementById('modal-titulo').textContent = d.titulo;
       document.getElementById('modal-desc').textContent = d.desc;
       document.getElementById('modal-img').src = d.img;
+
       const ul = document.getElementById('modal-lista');
       ul.innerHTML = '';
       d.itens.forEach(item => {
@@ -394,6 +423,24 @@
         li.textContent = item;
         ul.appendChild(li);
       });
+
+      const tituloEx = document.getElementById('modal-titulo-exemplos');
+      const ulEx = document.getElementById('modal-exemplos');
+      if (d.exemplos && d.exemplos.length > 0) {
+        tituloEx.textContent = d.tituloExemplos || 'Exemplos:';
+        tituloEx.style.display = 'block';
+        ulEx.innerHTML = '';
+        d.exemplos.forEach(ex => {
+          const li = document.createElement('li');
+          li.textContent = ex;
+          ulEx.appendChild(li);
+        });
+        ulEx.style.display = 'block';
+      } else {
+        tituloEx.style.display = 'none';
+        ulEx.style.display = 'none';
+      }
+
       document.getElementById('modal').classList.add('ativo');
     }
 
