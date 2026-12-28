@@ -267,6 +267,59 @@
       filter: drop-shadow(0 14px 24px rgba(59, 40, 30, 0.36));
     }
 
+    .card-intro-cenarios {
+      flex-shrink: 0;
+      width: 290px;
+      margin-left: 72px;
+      margin-right: 28px;
+      background: var(--fundo-card);
+      border: 2px solid var(--dourado);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 12px 28px rgba(59, 40, 30, 0.18);
+      cursor: pointer;
+      z-index: 10;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .card-intro-cenarios:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(59, 40, 30, 0.24);
+    }
+    
+    .card-intro-cenarios .epoca {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracota);
+      font-weight: 600;
+    }
+    
+    .card-intro-cenarios h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      margin: 6px 0 10px;
+    }
+    
+    .card-intro-cenarios p {
+      font-size: 1.05rem;
+      line-height: 1.48;
+      margin-bottom: 14px;
+    }
+    
+    .card-intro-cenarios .link-card {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--terracota);
+    }
+    
+    /* Quando o card aberto não tiver foto (como a introdução), o texto usa toda a largura */
+    .card-modal.sem-foto p,
+    .card-modal.sem-foto ul {
+      padding-right: 0;
+    }
+
     @media (max-width: 640px) {
       .card-modal {
         padding: 24px 22px 28px;
@@ -285,6 +338,12 @@
         bottom: auto;
         transform: rotate(-4deg);
       }
+      
+      .card-intro-cenarios {
+        width: 245px;
+        margin-left: 56px;
+        padding: 20px;
+      }
     }
   </style>
 </head>
@@ -293,6 +352,7 @@
   <header>
     <h1>Arquitetura das Catedrais</h1>
     <nav>
+      <button onclick="abrirCard('introducao')">Introdução</button>
       <button onclick="irParaPorcentagem(0)">Início</button>
       <button onclick="irParaPorcentagem(0.28)">Românico</button>
       <button onclick="irParaPorcentagem(0.58)">Gótico</button>
@@ -305,6 +365,12 @@
 
   <main class="palco-horizontal" id="palco">
     <div class="cenario-wrapper">
+      <aside class="card-intro-cenarios" onclick="abrirCard('introducao')">
+        <span class="epoca">Abertura da Pesquisa</span>
+        <h2>A Arte e o Catolicismo</h2>
+        <p>Descubra como arquitetura, luz, símbolos e imagens ajudaram a expressar a fé ao longo dos séculos.</p>
+        <span class="link-card">Ler introdução completa →</span>
+      </aside>
       <img src="desenho_catedrais.png" alt="Cenário panorâmico com igrejas românica, gótica e barroca" class="meu-desenho">
 
       <button class="hotspot" id="btn-romanico" onclick="abrirCard('romanico')">
@@ -368,6 +434,23 @@
     }
 
     const dadosEstilos = {
+      introducao: {
+        epoca: 'Contexto Histórico e Artístico',
+        titulo: 'Por que a arte é importante na Igreja Católica?',
+        img: '',
+        desc: 'Ao longo da história, a arte teve papel central na vivência e na transmissão da fé católica — unindo espiritualidade, comunidade e técnica.',
+        itens: [
+          'Comunicação e pedagogia: vitrais, esculturas e pinturas ajudavam a ensinar histórias bíblicas e valores quando muitos não tinham acesso a livros.',
+          'Espaço sagrado e oração: a arquitetura, a luz e a música buscavam criar ambientes de recolhimento, celebração e encontro.',
+          'Transformação ao longo do tempo: cada época adaptou a arte ao seu contexto — da solidez românica e da verticalidade gótica ao movimento e dramatismo barroco.'
+        ],
+        tituloExemplos: 'O que você vai ver no percurso:',
+        exemplos: [
+          'Estilo Românico (séc. XI–XII): muros espessos, arcos plenos e sensação de abrigo.',
+          'Estilo Gótico (séc. XII–XVI): altura, arcos ogivais e luz filtrada por vitrais.',
+          'Estilo Barroco (séc. XVII–XVIII): curvas, contrastes de luz e sombra e forte presença no Brasil.'
+        ]
+      },
       romanico: {
         epoca: 'Séculos XI – XII',
         titulo: 'Estilo Românico',
@@ -410,6 +493,19 @@
     };
 
     function abrirCard(chave) {
+      const cardModal = document.querySelector('.card-modal');
+      const imgEl = document.getElementById('modal-img');
+      
+      if (d.img) {
+        imgEl.src = d.img;
+        imgEl.style.display = 'block';
+        cardModal.classList.remove('sem-foto');
+      } else {
+        imgEl.removeAttribute('src');
+        imgEl.style.display = 'none';
+        cardModal.classList.add('sem-foto');
+      }
+      
       const d = dadosEstilos[chave];
       document.getElementById('modal-epoca').textContent = d.epoca;
       document.getElementById('modal-titulo').textContent = d.titulo;
