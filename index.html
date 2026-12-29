@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arquitetura das Catedrais</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
       --pergaminho: #f5ecda;
@@ -291,12 +291,10 @@
       font-size: 1.08rem;
       line-height: 1.55;
       margin-bottom: 12px;
-      padding-right: 150px;
     }
 
     .card-modal ul {
       padding-left: 18px;
-      padding-right: 150px;
       font-size: 1.03rem;
       line-height: 1.55;
     }
@@ -323,7 +321,7 @@
     .foto-polaroid {
       position: relative;
       float: right;
-      margin: 12px -18px -18px 18px;
+      margin: 4px -10px 14px 20px;
       width: 165px;
       height: auto;
       display: block;
@@ -336,11 +334,6 @@
     .foto-polaroid:hover {
       transform: rotate(-2deg) scale(1.05);
       filter: drop-shadow(0 14px 24px rgba(59, 40, 30, 0.36));
-    }
-
-    .card-modal.sem-foto p,
-    .card-modal.sem-foto ul {
-      padding-right: 0;
     }
 
     @media (max-width: 640px) {
@@ -361,14 +354,9 @@
         padding: 24px 22px 28px;
       }
 
-      .card-modal p,
-      .card-modal ul {
-        padding-right: 0;
-      }
-
       .foto-polaroid {
         float: none;
-        margin: 18px auto 0;
+        margin: 12px auto 16px;
         width: 155px;
         transform: rotate(-4deg);
       }
@@ -431,13 +419,13 @@
       <div class="epoca" id="modal-epoca"></div>
       <h2 id="modal-titulo"></h2>
 
+      <img id="modal-img" class="foto-polaroid" src="" alt="Foto Polaroid do estilo arquitetônico">
+
       <div id="modal-paragrafos"></div>
       <ul id="modal-lista"></ul>
 
       <h3 id="modal-titulo-exemplos" style="display: none;"></h3>
       <ul id="modal-exemplos" style="display: none;"></ul>
-
-      <img id="modal-img" class="foto-polaroid" src="" alt="Foto Polaroid do estilo arquitetônico">
     </div>
   </div>
 
@@ -478,7 +466,7 @@
         img: '',
         paragrafos: [
           'Ao longo da história, a arte teve papel central na vivência e na transmissão da fé católica — unindo espiritualidade, comunidade e técnica.',
-          'Os estilos românico e gótico surgiram durante a Idade Média    falar sobre vitrais, esculturas, pinturas, música sacra ou o papel das ordens religiosas na preservação dessas obras.'
+          'Os estilos românico e gótico surgiram durante a Idade Média, destacando o papel dos vitrais, esculturas, pinturas, música sacra e das ordens religiosas na preservação dessas obras.'
         ],
         itens: [
           'Comunicação e pedagogia: vitrais, esculturas e pinturas ajudavam a ensinar histórias bíblicas e valores quando muitos não tinham acesso a livros.',
@@ -498,8 +486,8 @@
         img: 'foto-romanica.png',
         paragrafos: [
           'O nome românico vem de romano pois recebeu forte influência romana e germânica.',
-          'As catedrais que tinham este estilo eram conhecidas como "fortaleza de Deus" pois priorizavam a solidez e a força, já que (além de receberem o sagrado) serviam de abrigo para os fiéis nos momentos de conflitos. Além disso havia apenas uma porta de entrada principal',
-          'Na pintura românica o objetivo não era representar o corpo humano com realismo, mas enfatizar os peso espiritual da cena. Por exemplo, a cena ao lado representa Jesus e Maria maiores em relação aos outros personagens da cena, criando uma deformação simbólica. Além disso, utilizavam a arte bizantina nas catedrais, como o Pantocrator que está quase sempre em uma moldura oval.',
+          'As catedrais que tinham este estilo eram conhecidas como "fortaleza de Deus" pois priorizavam a solidez e a força, já que (além de receberem o sagrado) serviam de abrigo para os fiéis nos momentos de conflitos. Além disso havia apenas uma porta de entrada principal.',
+          'Na pintura românica o objetivo não era representar o corpo humano com realismo, mas enfatizar o peso espiritual da cena. Por exemplo, a cena ao lado representa Jesus e Maria maiores em relação aos outros personagens da cena, criando uma deformação simbólica. Além disso, utilizavam a arte bizantina nas catedrais, como o Pantocrator que está quase sempre em uma moldura oval.',
           'Algumas características da arquitetura românica:'
         ],
         itens: [
